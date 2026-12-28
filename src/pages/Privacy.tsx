@@ -19,11 +19,19 @@ export function Privacy() {
 
       <Section title="If you run a business on Bookwell">
         <p>
-          When you sign in with Google, Bookwell receives your name, email address and Google
-          account ID. It uses them only to create your account and sign you in. It can't see your
-          password or anything else in your Google account.
+          When you sign in with Google, Google sends Bookwell your name, email address, Google
+          account ID and basic profile details, such as a link to your photo. Bookwell keeps only
+          the name, email address and account ID. It uses them to create your account and sign you
+          in. It never gets your password or access to your email, files or contacts.
         </p>
-        <p>It also stores the business details, services and opening hours you enter.</p>
+        <p>
+          Your name is also used to fill in your first business name and booking link. Anyone with
+          the link can see these, and you can change both under Settings.
+        </p>
+        <p>
+          Bookwell also stores the business details, services and opening hours you enter, which
+          appear on your booking page.
+        </p>
       </Section>
 
       <Section title="If you book an appointment">
@@ -57,7 +65,7 @@ export function Privacy() {
         </p>
         <p>
           Bookings, including cancelled ones, are kept until the business deletes its account. To
-          ask for a booking to be removed sooner, contact the business or use the link below.
+          ask for a booking to be removed sooner, use the link under Questions.
         </p>
       </Section>
 
@@ -65,8 +73,18 @@ export function Privacy() {
         <p>
           <a href={`${REPO}/issues`} className="underline">
             Open an issue on GitHub
-          </a>
-          . Issues are public, so please don't include personal details.
+          </a>{" "}
+          and ask for a private way to get in touch. Issues are public, so please don't include
+          personal details or your booking link.
+        </p>
+      </Section>
+
+      <Section title="Before you rely on Bookwell">
+        <p>
+          Bookwell is a free demonstration project, provided as is and without any guarantee. It may
+          change or shut down at any time. It takes no payments, and appointments are between the
+          customer and the business. Please don't enter health details or other sensitive
+          information. It isn't meant for children under 13.
         </p>
       </Section>
     </main>
