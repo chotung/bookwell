@@ -12,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "bookwell",
-      // Replaced with the real ID after `wrangler d1 create bookwell`.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d4671b89-fd0d-4849-84b1-3309099a9e5c",
       "migrations_dir": "migrations"
     }
   ],
