@@ -3,6 +3,7 @@ import { HTTPException } from "hono/http-exception";
 import { requireOwner, sameOrigin } from "./middleware";
 import { auth } from "./routes/auth";
 import { business } from "./routes/business";
+import { publicRoutes } from "./routes/public";
 import { services } from "./routes/services";
 import type { AppEnv } from "./types";
 
@@ -14,6 +15,7 @@ app.get("/health", (c) => c.json({ ok: true }));
 app.route("/auth", auth);
 app.route("/business", business);
 app.route("/services", services);
+app.route("/public", publicRoutes);
 app.get("/me", requireOwner, (c) => {
   const { email, name, slug, businessName, timezone } = c.var.owner;
   return c.json({ email, name, business: { slug, name: businessName, timezone } });

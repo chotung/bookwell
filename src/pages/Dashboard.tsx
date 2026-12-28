@@ -1,7 +1,7 @@
 import { Navigate, NavLink, Outlet, useNavigate, useOutletContext } from "react-router";
 import type { Me } from "../../shared/types";
 import { ApiError, api, errorMessage } from "../api";
-import { Button, ErrorNote, Loading } from "../components/ui";
+import { Button, buttonStyles, ErrorNote, Loading } from "../components/ui";
 import { useApi } from "../useApi";
 
 const tabs = [
@@ -32,9 +32,19 @@ export function Dashboard() {
     <div className="mx-auto max-w-4xl px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">{me.business.name}</h1>
-        <Button variant="secondary" onClick={signOut}>
-          Sign out
-        </Button>
+        <div className="flex gap-2">
+          <a
+            href={`/b/${me.business.slug}`}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonStyles.primary}
+          >
+            Open booking page
+          </a>
+          <Button variant="secondary" onClick={signOut}>
+            Sign out
+          </Button>
+        </div>
       </header>
       <nav aria-label="Dashboard" className="mt-6 flex gap-6 border-b border-stone-300">
         {tabs.map((tab) => (

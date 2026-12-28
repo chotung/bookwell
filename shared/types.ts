@@ -27,3 +27,35 @@ export interface BusinessInput {
   timezone: string;
   hours: OpeningHours[];
 }
+
+export interface PublicBusiness {
+  name: string;
+  timezone: string;
+  /** Today's date for the business, as YYYY-MM-DD. */
+  today: string;
+  maxDaysAhead: number;
+  openWeekdays: number[];
+  services: Service[];
+}
+
+export interface BookingInput {
+  serviceId: string;
+  /** Unix milliseconds. */
+  startsAt: number;
+  name: string;
+  email: string;
+}
+
+export type BookingStatus = "confirmed" | "cancelled";
+
+/** What a customer sees through their private link. */
+export interface CustomerBooking {
+  businessName: string;
+  businessSlug: string;
+  timezone: string;
+  serviceName: string;
+  priceCents: number;
+  startsAt: number;
+  endsAt: number;
+  status: BookingStatus;
+}
