@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react";
+import { useNavigate } from "react-router";
 import type { BusinessInput, OpeningHours } from "../../shared/types";
 import { api, errorMessage } from "../api";
 import { Button, ErrorNote, Field, inputStyles, Loading } from "../components/ui";
@@ -12,7 +13,12 @@ export function Settings() {
   const { data, error } = useApi<BusinessInput>("/business");
   if (error) return <ErrorNote>{errorMessage(error)}</ErrorNote>;
   if (!data) return <Loading />;
-  return <SettingsForm initial={data} />;
+  return (
+    <>
+      <SettingsForm initial={data} />
+      <DeleteAccount />
+    </>
+  );
 }
 
 function SettingsForm({ initial }: { initial: BusinessInput }) {
@@ -160,5 +166,39 @@ function DayRow(props: {
         <span className="text-stone-600">Closed</span>
       )}
     </li>
+  );
+}
+
+function DeleteAccount() {
+  const { me } = useDashboard();
+  const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
+
+  async function remove() {
+    const typed = window.prompt(
+      `This permanently deletes your account, your business and all of its bookings. Customers won't be told. Type "${me.business.name}" to confirm.`,
+    );
+    if (typed === null) return;
+    if (typed.trim() !== me.business.name) {
+      setError("That didn't match your business name, so nothing was deleted.");
+      return;
+    }
+    try {
+      await api("/me", "DELETE");
+      navigate("/");
+    } catch (error) {
+      setError(errorMessage(error));
+    }
+  }
+
+  return (
+    <section className="mt-12 max-w-xl space-y-3 border-t border-stone-300 pt-8">
+      <h2 className="text-xl font-semibold">Delete account</h2>
+      <p>Deletes your account, business and bookings. This can't be undone.</p>
+      {error && <ErrorNote>{error}</ErrorNote>}
+      <Button variant="danger" onClick={remove} className="-ml-4">
+        Delete account
+      </Button>
+    </section>
   );
 }

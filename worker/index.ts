@@ -1,7 +1,14 @@
 import { Hono } from "hono";
+import { deleteCookie } from "hono/cookie";
 import { HTTPException } from "hono/http-exception";
-import { deleteExpiredSessions } from "./lib/accounts";
-import { privateResponses, rateLimit, requireOwner, sameOrigin } from "./middleware";
+import { deleteExpiredSessions, deleteUser } from "./lib/accounts";
+import {
+  privateResponses,
+  rateLimit,
+  requireOwner,
+  SESSION_COOKIE,
+  sameOrigin,
+} from "./middleware";
 import { auth } from "./routes/auth";
 import { bookings } from "./routes/bookings";
 import { business } from "./routes/business";
@@ -22,6 +29,11 @@ app.route("/public", publicRoutes);
 app.get("/me", requireOwner, (c) => {
   const { email, name, slug, businessName, timezone } = c.var.owner;
   return c.json({ email, name, business: { slug, name: businessName, timezone } });
+});
+app.delete("/me", requireOwner, async (c) => {
+  await deleteUser(c.env.DB, c.var.owner.userId);
+  deleteCookie(c, SESSION_COOKIE, { path: "/" });
+  return c.body(null, 204);
 });
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));

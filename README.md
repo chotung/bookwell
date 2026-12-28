@@ -1,4 +1,4 @@
-# Bookwell
+# Slotfern
 
 Online booking for small service businesses. Owners set their services and hours, and customers book a free time from a public page, with no account needed.
 
@@ -55,7 +55,7 @@ test/        Tests that call the API through HTTP
 ## Deploy
 
 1. Sign in with `npx wrangler login`.
-2. Run `npx wrangler d1 create bookwell` and put the ID it prints in `wrangler.jsonc` as `database_id`.
+2. Run `npx wrangler d1 create slotfern` and put the ID it prints in `wrangler.jsonc` as `database_id`.
 3. In Google Cloud Console, create an OAuth client of type **Web application**. Set the redirect URI to `https://<your-worker-domain>/api/auth/google/callback`.
 4. Run `npx wrangler secret put GOOGLE_CLIENT_ID`, then the same for `GOOGLE_CLIENT_SECRET`.
 5. Run `npm run deploy`.

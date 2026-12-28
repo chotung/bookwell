@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { addDays, weekdayOf } from "../../shared/dates";
 import type { BookingInput, PublicBusiness, Service } from "../../shared/types";
 import { ApiError, api, errorMessage } from "../api";
@@ -246,6 +246,13 @@ function SlotSection(props: {
               className={inputStyles}
             />
           </Field>
+          <p className="text-stone-600">
+            {business.name} will see these details. Read the{" "}
+            <Link to="/privacy" target="_blank" className="underline">
+              privacy policy
+            </Link>
+            .
+          </p>
           <Button type="submit" disabled={saving}>
             Book appointment
           </Button>
