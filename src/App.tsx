@@ -1,13 +1,18 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router";
 import { Dashboard } from "./pages/Dashboard";
 import { Home } from "./pages/Home";
+import { Services } from "./pages/Services";
+import { Settings } from "./pages/Settings";
 
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />}>
+          <Route index element={<Services />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

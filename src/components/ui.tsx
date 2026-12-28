@@ -33,3 +33,16 @@ export function Loading() {
     </p>
   );
 }
+
+export const inputStyles =
+  "mt-1 block min-h-11 w-full rounded-lg border border-stone-400 bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-green-800";
+
+export function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    // biome-ignore lint/a11y/noLabelWithoutControl: the control is passed as children
+    <label className="block font-medium">
+      {label}
+      {children}
+    </label>
+  );
+}
