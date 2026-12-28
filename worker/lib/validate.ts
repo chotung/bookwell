@@ -49,6 +49,13 @@ export const businessSchema = z.object({
     }),
 });
 
+export const bookingSchema = z.object({
+  serviceId: z.string(),
+  startsAt: z.number().int().min(0).max(8_640_000_000_000_000),
+  name: z.string().trim().min(1, "Enter your name").max(80, "Use a shorter name"),
+  email: z.email("Enter a valid email address").max(254),
+});
+
 /** Parses a JSON body, turning bad input into a 400 with a readable message. */
 export async function readBody<T>(c: Context, schema: z.ZodType<T>): Promise<T> {
   const parsed = schema.safeParse(await c.req.json().catch(() => null));

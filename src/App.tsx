@@ -1,4 +1,6 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router";
+import { Book } from "./pages/Book";
+import { Booking } from "./pages/Booking";
 import { Dashboard } from "./pages/Dashboard";
 import { Home } from "./pages/Home";
 import { Services } from "./pages/Services";
@@ -13,6 +15,8 @@ export function App() {
           <Route index element={<Services />} />
           <Route path="settings" element={<Settings />} />
         </Route>
+        <Route path="/b/:slug" element={<Book />} />
+        <Route path="/booking/:token" element={<Booking />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

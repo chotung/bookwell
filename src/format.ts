@@ -25,3 +25,16 @@ export function formatMinutes(minutes: number): string {
   const suffix = hour < 12 ? "AM" : "PM";
   return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${suffix}`;
 }
+
+export const formatTime = (time: number, timezone: string) =>
+  new Intl.DateTimeFormat("en-US", { timeStyle: "short", timeZone: timezone }).format(time);
+
+export const formatDay = (time: number, timezone: string) =>
+  new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: timezone,
+  }).format(time);
+
+export const formatZone = (timezone: string) => timezone.replaceAll("_", " ");
