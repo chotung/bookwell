@@ -5,7 +5,8 @@ import { Button, buttonStyles, ErrorNote, Loading } from "../components/ui";
 import { useApi } from "../useApi";
 
 const tabs = [
-  { to: "/dashboard", label: "Services" },
+  { to: "/dashboard", label: "Bookings" },
+  { to: "/dashboard/services", label: "Services" },
   { to: "/dashboard/settings", label: "Settings" },
 ];
 

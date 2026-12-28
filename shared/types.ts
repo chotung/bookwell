@@ -59,3 +59,27 @@ export interface CustomerBooking {
   endsAt: number;
   status: BookingStatus;
 }
+
+export const BOOKING_VIEWS = ["upcoming", "past", "cancelled"] as const;
+export type BookingView = (typeof BOOKING_VIEWS)[number];
+
+export interface OwnerBooking {
+  id: string;
+  serviceName: string;
+  priceCents: number;
+  customerName: string;
+  customerEmail: string;
+  startsAt: number;
+  endsAt: number;
+}
+
+export interface OwnerBookings {
+  bookings: OwnerBooking[];
+  hasMore: boolean;
+}
+
+export interface BookingSummary {
+  today: number;
+  nextSevenDays: number;
+  upcomingValueCents: number;
+}
