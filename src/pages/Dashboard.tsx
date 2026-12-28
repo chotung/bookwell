@@ -1,11 +1,22 @@
-import { Navigate, useNavigate } from "react-router";
+import { Navigate, NavLink, Outlet, useNavigate, useOutletContext } from "react-router";
 import type { Me } from "../../shared/types";
 import { ApiError, api, errorMessage } from "../api";
 import { Button, ErrorNote, Loading } from "../components/ui";
 import { useApi } from "../useApi";
 
+const tabs = [
+  { to: "/dashboard", label: "Services" },
+  { to: "/dashboard/settings", label: "Settings" },
+];
+
+interface DashboardContext {
+  me: Me;
+  reloadMe: () => void;
+}
+export const useDashboard = () => useOutletContext<DashboardContext>();
+
 export function Dashboard() {
-  const { data: me, error } = useApi<Me>("/me");
+  const { data: me, error, reload } = useApi<Me>("/me");
   const navigate = useNavigate();
 
   if (error instanceof ApiError && error.status === 401) return <Navigate to="/" replace />;
@@ -25,6 +36,21 @@ export function Dashboard() {
           Sign out
         </Button>
       </header>
+      <nav aria-label="Dashboard" className="mt-6 flex gap-6 border-b border-stone-300">
+        {tabs.map((tab) => (
+          <NavLink
+            key={tab.to}
+            to={tab.to}
+            end
+            className="-mb-px border-b-2 border-transparent py-3 font-medium text-stone-600 hover:text-stone-900 aria-[current=page]:border-green-900 aria-[current=page]:text-green-900"
+          >
+            {tab.label}
+          </NavLink>
+        ))}
+      </nav>
+      <main className="py-8">
+        <Outlet context={{ me, reloadMe: reload } satisfies DashboardContext} />
+      </main>
     </div>
   );
 }

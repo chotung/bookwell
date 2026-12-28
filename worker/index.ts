@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { requireOwner, sameOrigin } from "./middleware";
 import { auth } from "./routes/auth";
+import { business } from "./routes/business";
+import { services } from "./routes/services";
 import type { AppEnv } from "./types";
 
 const app = new Hono<AppEnv>().basePath("/api");
@@ -10,6 +12,8 @@ app.use(sameOrigin);
 
 app.get("/health", (c) => c.json({ ok: true }));
 app.route("/auth", auth);
+app.route("/business", business);
+app.route("/services", services);
 app.get("/me", requireOwner, (c) => {
   const { email, name, slug, businessName, timezone } = c.var.owner;
   return c.json({ email, name, business: { slug, name: businessName, timezone } });
