@@ -12,7 +12,8 @@
     "test": "vitest run",
     "typecheck": "wrangler types && tsc -p tsconfig.app.json && tsc -p tsconfig.worker.json",
     "lint": "biome check .",
-    "format": "biome check --write ."
+    "format": "biome check --write .",
+    "db:migrate": "wrangler d1 migrations apply bookwell --local"
   },
   "dependencies": {
     "hono": "^5.0.6",

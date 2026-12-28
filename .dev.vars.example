@@ -1,0 +1,3 @@
+# Copy to .dev.vars. Placeholders are fine locally: use "Dev sign-in" instead.
+GOOGLE_CLIENT_ID=placeholder
+GOOGLE_CLIENT_SECRET=placeholder
