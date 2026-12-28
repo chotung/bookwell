@@ -1,11 +1,23 @@
 import { Hono } from "hono";
+import { HTTPException } from "hono/http-exception";
+import { requireOwner, sameOrigin } from "./middleware";
+import { auth } from "./routes/auth";
+import type { AppEnv } from "./types";
 
-const app = new Hono<{ Bindings: Env }>().basePath("/api");
+const app = new Hono<AppEnv>().basePath("/api");
+
+app.use(sameOrigin);
 
 app.get("/health", (c) => c.json({ ok: true }));
+app.route("/auth", auth);
+app.get("/me", requireOwner, (c) => {
+  const { email, name, slug, businessName, timezone } = c.var.owner;
+  return c.json({ email, name, business: { slug, name: businessName, timezone } });
+});
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 app.onError((error, c) => {
+  if (error instanceof HTTPException) return c.json({ error: error.message }, error.status);
   console.error(error);
   return c.json({ error: "Something went wrong" }, 500);
 });
