@@ -5,7 +5,7 @@ export function Home() {
   const [params] = useSearchParams();
   return (
     <main className="mx-auto max-w-3xl px-4 py-16 sm:py-28">
-      <p className="font-semibold text-green-900">Bookwell</p>
+      <p className="font-semibold text-green-900">Slotfern</p>
       <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
         Let customers book you online
       </h1>
