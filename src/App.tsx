@@ -4,6 +4,7 @@ import { Booking } from "./pages/Booking";
 import { Bookings } from "./pages/Bookings";
 import { Dashboard } from "./pages/Dashboard";
 import { Home } from "./pages/Home";
+import { Privacy } from "./pages/Privacy";
 import { Services } from "./pages/Services";
 import { Settings } from "./pages/Settings";
 
@@ -19,6 +20,7 @@ export function App() {
         </Route>
         <Route path="/b/:slug" element={<Book />} />
         <Route path="/booking/:token" element={<Booking />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

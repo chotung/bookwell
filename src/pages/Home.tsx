@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { buttonStyles, ErrorNote } from "../components/ui";
 
 export function Home() {
@@ -28,6 +28,11 @@ export function Home() {
           <ErrorNote>Google sign-in didn't finish. Please try again.</ErrorNote>
         </div>
       )}
+      <footer className="mt-16 text-stone-600">
+        <Link to="/privacy" className="underline">
+          Privacy policy
+        </Link>
+      </footer>
     </main>
   );
 }

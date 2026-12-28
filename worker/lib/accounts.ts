@@ -115,3 +115,8 @@ export async function deleteSession(db: D1Database, token: string): Promise<void
 export async function deleteExpiredSessions(db: D1Database): Promise<void> {
   await db.prepare("DELETE FROM sessions WHERE expires_at <= ?").bind(Date.now()).run();
 }
+
+/** Deletes an owner's account. Their sessions, business and its bookings go with it. */
+export async function deleteUser(db: D1Database, userId: string): Promise<void> {
+  await db.prepare("DELETE FROM users WHERE id = ?").bind(userId).run();
+}
