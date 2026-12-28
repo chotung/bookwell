@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { HTTPException } from "hono/http-exception";
-import { requireOwner, sameOrigin } from "./middleware";
+import { deleteExpiredSessions } from "./lib/accounts";
+import { privateResponses, rateLimit, requireOwner, sameOrigin } from "./middleware";
 import { auth } from "./routes/auth";
 import { bookings } from "./routes/bookings";
 import { business } from "./routes/business";
@@ -10,7 +11,7 @@ import type { AppEnv } from "./types";
 
 const app = new Hono<AppEnv>().basePath("/api");
 
-app.use(sameOrigin);
+app.use(privateResponses, rateLimit, sameOrigin);
 
 app.get("/health", (c) => c.json({ ok: true }));
 app.route("/auth", auth);
@@ -30,4 +31,9 @@ app.onError((error, c) => {
   return c.json({ error: "Something went wrong" }, 500);
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+  async scheduled(_controller, env) {
+    await deleteExpiredSessions(env.DB);
+  },
+} satisfies ExportedHandler<Env>;
