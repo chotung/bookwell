@@ -17,5 +17,13 @@
       "migrations_dir": "migrations"
     }
   ],
-  "secrets": { "required": ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] }
+  "secrets": { "required": ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"] },
+  "ratelimits": [
+    // Bookings, cancellations and sign-ins, per visitor.
+    { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // Everything else under /api, per visitor.
+    { "name": "API_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Clears expired sessions once a day.
+  "triggers": { "crons": ["0 4 * * *"] }
 }

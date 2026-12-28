@@ -84,13 +84,10 @@ export async function findOrCreateUser(db: D1Database, profile: Profile): Promis
 
 export async function createSession(db: D1Database, userId: string): Promise<string> {
   const token = randomToken();
-  const now = Date.now();
-  await db.batch([
-    db.prepare("DELETE FROM sessions WHERE user_id = ? AND expires_at <= ?").bind(userId, now),
-    db
-      .prepare("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)")
-      .bind(await sha256(token), userId, now + SESSION_MS),
-  ]);
+  await db
+    .prepare("INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)")
+    .bind(await sha256(token), userId, Date.now() + SESSION_MS)
+    .run();
   return token;
 }
 
@@ -113,4 +110,8 @@ export async function deleteSession(db: D1Database, token: string): Promise<void
     .prepare("DELETE FROM sessions WHERE token_hash = ?")
     .bind(await sha256(token))
     .run();
+}
+
+export async function deleteExpiredSessions(db: D1Database): Promise<void> {
+  await db.prepare("DELETE FROM sessions WHERE expires_at <= ?").bind(Date.now()).run();
 }

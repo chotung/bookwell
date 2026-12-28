@@ -12,6 +12,8 @@ export function api(
 ): Promise<Response> {
   const headers = new Headers(options.headers);
   if (!headers.has("Origin")) headers.set("Origin", ORIGIN);
+  // A new visitor each time, so tests don't use up each other's rate limits.
+  if (!headers.has("CF-Connecting-IP")) headers.set("CF-Connecting-IP", crypto.randomUUID());
   if (options.cookie) headers.set("Cookie", options.cookie);
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
   return exports.default.fetch(`${ORIGIN}/api${path}`, {
