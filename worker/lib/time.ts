@@ -73,3 +73,12 @@ export function localTimes(
 export function localDate(utc: number, timezone: string): string {
   return new Date(wallClock(utc, timezone)).toISOString().slice(0, 10);
 }
+
+/** The first moment of a local date. A few zones change clocks at midnight, so it can be 1:00. */
+export function startOfDay(date: string, timezone: string): number {
+  for (let minutes = 0; minutes <= 180; minutes += 15) {
+    const utc = localToUtc(date, minutes, timezone);
+    if (utc !== null) return utc;
+  }
+  throw new Error(`No start of day for ${date} in ${timezone}`);
+}

@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from "react-router";
 import { Book } from "./pages/Book";
 import { Booking } from "./pages/Booking";
+import { Bookings } from "./pages/Bookings";
 import { Dashboard } from "./pages/Dashboard";
 import { Home } from "./pages/Home";
 import { Services } from "./pages/Services";
@@ -12,7 +13,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />}>
-          <Route index element={<Services />} />
+          <Route index element={<Bookings />} />
+          <Route path="services" element={<Services />} />
           <Route path="settings" element={<Settings />} />
         </Route>
         <Route path="/b/:slug" element={<Book />} />
